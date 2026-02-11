@@ -2,12 +2,12 @@ import Header from "./Header.jsx";
 import SearchBar from "./SearchBar.jsx";
 import EmployeeList from "./EmployeeList.jsx";
 
-export default function HomePage({ empList }) {
+export default function HomePage({ empList, setCurrent }) {
   return (
     <section>
-      <Header />
+      <Header>Employee Directory</Header>
       <SearchBar />
-      <EmployeeList empList={empList} />
+      <EmployeeList empList={empList} setCurrent={setCurrent} />
     </section>
   );
 }

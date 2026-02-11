@@ -1,4 +1,16 @@
-export default function EmployeeListItem({ firstName, lastName }) {
-  
-  return <li>{firstName} {lastName}</li>;
+export default function EmployeeListItem({
+  firstName,
+  lastName,
+  setCurrent,
+  person,
+}) {
+  return (
+    <li
+      onClick={() => {
+        setCurrent(person);
+      }}
+    >
+      {firstName} {lastName}
+    </li>
+  );
 }
