@@ -1,6 +1,6 @@
 import EmployeeListItem from "./EmployeeListItems.jsx";
 
-export default function EmployeeList({ empList, setCurrent }) {
+export default function EmployeeList({ empList }) {
   // filter return
   let filteredList = empList.filter((emp) => {
     return emp.jobTitle !== "";
@@ -9,7 +9,7 @@ export default function EmployeeList({ empList, setCurrent }) {
   // Returns value for everyvalue in array in new array
   let employeeList = filteredList.map((person, i) => {
     return (
-      <EmployeeListItem {...person} setCurrent={setCurrent} person={person} />
+      <EmployeeListItem {...person} person={person} />
     );
   });
 

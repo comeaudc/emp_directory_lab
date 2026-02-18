@@ -1,22 +1,22 @@
 import Header from "./Header";
+import { useContext } from "react";
+import { EmployeeContext } from "../context/AppContext";
 
-export default function EmployeePage({
-  firstName,
-  lastName,
-  jobTitle,
-  mobileNum,
-}) {
+export default function EmployeePage() {
+  const { current } = useContext(EmployeeContext);
+
   let style = { display: "flex", flexDirection: "column", textAlign: "center" };
+
   return (
     <div style={style}>
       <Header>Employee</Header>
-      {firstName ? (
+      {current ? (
         <>
           <h1>
-            {firstName} {lastName}
+            {current.firstName} {current.lastName}
           </h1>
-          <h3>{jobTitle}</h3>
-          <p>{mobileNum}</p>
+          <h3>{current.jobTitle}</h3>
+          <p>{current.mobileNum}</p>
         </>
       ) : (
         <h2>No Employee Selected</h2>
