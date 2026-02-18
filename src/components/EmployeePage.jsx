@@ -1,9 +1,8 @@
 import Header from "./Header";
-import { useContext } from "react";
-import { EmployeeContext } from "../context/AppContext";
+import { useEmployeeContext } from "../context/AppContext";
 
 export default function EmployeePage() {
-  const { current } = useContext(EmployeeContext);
+  const { current } = useEmployeeContext();
 
   let style = { display: "flex", flexDirection: "column", textAlign: "center" };
 
